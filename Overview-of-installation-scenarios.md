@@ -1,6 +1,9 @@
 **Under all scenarios, patching of `framework-res.apk` still exists as a fallback.**  
 However, this option is less user friendly and only viable if the system does not enforce the package signature of `framework-res.apk` or if it is signed with public keys that would allow anyone to re-sign a tampered system package.
 
+The following is a summary of actions to be performed before a custom WebView package can be installed or updated normally by the user. Accordingly, this implies upgrading a system app or installing the WebView package as a user app entirely.  
+&nbsp;Always remove any conflicting preinstalled package when installing a custom WebView with a non-unique package name like `com.android.webview`.
+
 | Situation                                                | Action                                                 |
 |----------------------------------------------------------|--------------------------------------------------------|
 | RRO support                                              | Pin package to appropriate signature                   |
@@ -8,10 +11,7 @@ However, this option is less user friendly and only viable if the system does no
 | Package whitelisted / userdebug build | Remove preinstalled package                            |
 | Package not whitelisted                         | Give up or patch `framework-res.apk`, expect bootloops |
 
-Always remove any conflicting preinstalled package when installing a custom WebView with a non-unique package name, like `com.android.webview`.
-
 #### Terms used in this table
-**"Action"** describes what needs to be done before a custom WebView package can be installed or updated normally by the user. Accordingly, this implies upgrading a system app or installing the WebView package as a user app entirely.  
 **"Package"** refers to a custom WebView package and its current or potential package name interchangeably.  
 **"Stub"** refers to a minimal package that can be placed into the system partition to turn a custom WebView into a "preinstalled app" from androids point of view. It may also refer to a regular version of the custom WebView package as it delivers the same outcome in regards to preinstalling.  
 **"Whitelist"** assumes the untampered WebView provider whitelist built into the system unless in has been patched or overlayed.
