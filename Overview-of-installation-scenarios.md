@@ -8,6 +8,8 @@ However, this option is less user friendly and only viable if the system does no
 | Package whitelisted / userdebug build | Remove preinstalled package                            |
 | Package not whitelisted                         | Give up or patch `framework-res.apk`, expect bootloops |
 
+Always remove any conflicting preinstalled package when installing a custom WebView with a non-unique package name, like `com.android.webview`.
+
 #### Terms used in this table
 **"Action"** describes what needs to be done before a custom WebView package can be installed or updated normally by the user. Accordingly, this implies upgrading a system app or installing the WebView package as a user app entirely.  
 **"Package"** refers to a custom WebView package and its current or potential package name interchangeably.  
