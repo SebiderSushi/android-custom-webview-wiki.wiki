@@ -1,5 +1,3 @@
-#### TODO: Find AOSP documentation about how to implement a custom whitelist entry
-
 Starting from android 7.0, allowed WebView providers are defined as a whitelist containing arbitrary numbers of packages. Prior to android 7.0, only a default and a fallback package name were specified as WebView providers. [citations needed, [some less precise/reliable citation on this](https://chromium.googlesource.com/chromium/src/+/HEAD/android_webview/docs/prerelease.md#android-5-or-6-lollipop_marshmallow_and-android-tv)]
 
 The whitelist is defined in `/system/framework/framework-res.apk`, usually in `res/xml/config_webview_packages.xml`.
