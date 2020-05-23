@@ -1,2 +1,13 @@
 TODO: Compile information about building and installing Overlays to replace the WebView provider whitelist  
 TODO: Find AOSP documentation about how to implement a custom whitelist entry
+
+#### Foreword about the installation flow:
+Quoting [this 25 Jan 2018 post from a Chromium dev](https://groups.google.com/a/chromium.org/forum/#!msg/android-webview-dev/apA8HXJpGr0/gqAaDdCyAQAJ):
+> if you find a way to replace the WebView on a real device without root and without reflashing it with a custom system image, that would be a serious security bug that we would need to fix. There's intentionally no way to do this: on a regular "user" build of android (as opposed to the userdebug/eng variants) all WebView implementation packages must be listed in the system image's configuration and each one must either be preinstalled in the system image, or signed with a specifically designated key, to be permitted.
+> 
+> WebView is extremely privileged because it's loaded into the address space of other applications, and so has access to the data and permissions of every single application which uses it - therefore, it can only be replaced by someone who already has the ability to compromise the application sandbox anyway: someone with root access, or the builder of the system image.
+
+Android rightfully imposes strict security restrictions on choosing a different WebView provider. If you want to install a custom WebView, you need an unlocked bootloader in almost all cases, since you ususally must tamper with the content of the system partition.
+There are few very unlikely or insecure scenarios in which a custom WebView provider may be installed by the user onto an untampered device. This is possible if either one of the following conditions are met
+- A) The Device OEM has actively whitelisted the package name & signature of a custom WebView. Usually, only Chrome and the Google WebView are supported by device vendors.
+- B) The Device OEM has whitelisted the package name of a custom WebView and has not pinned it down to a signature, usually `com.android.webview` or `com.google.android.webview`. This additionally requires that no package with this package name is preinstalled on your device and that either your android version is android 6.0.1 or older or your Device OEM chose to ship `userdebug` builds, which is not recommended for production systems. This scenario represents a security issue, as it allows any malicious application compiled with that package name to take the spot of a System WebView as well if it happens to be installed on your device in one way or another.
