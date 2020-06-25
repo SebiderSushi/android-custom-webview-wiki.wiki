@@ -4,12 +4,13 @@ The whitelist is defined in `/system/framework/framework-res.apk`, usually in `r
 
 Every whitelisted package name may be pinned to a particular signature, to ensure that only a package from a trusted source may assume the role of the WebView provider. This is important due to technical security implications with providing a WebView to other packages in android.
 
-To obtain the string that needs to be put into the signature tag of the whitelist, you can use `keytool` from the android build tools:  
+### Obtaining the signature string
+To obtain the string that needs to be put into the signature tag of the xml whitelist, you can use `keytool` from the android build tools:  
 `keytool -printcert -rfc -jarfile arm_SystemWebView.apk`  
 Copy the signature part from the output and remove all newlines and the `=` sign at the end.
 
 
-Example contents of `res/xml/config_webview_packages.xml`:
+### Example contents of `res/xml/config_webview_packages.xml`:
 ```
 <?xml version="1.0" encoding="utf-8"?>
 <webviewproviders>
