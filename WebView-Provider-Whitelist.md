@@ -7,7 +7,7 @@ Every whitelisted package name may be pinned to a particular signature, to ensur
 ### Obtaining the signature string
 To obtain the string that needs to be put into the signature tag of the xml whitelist, you can use `keytool` from the android build tools:  
 `keytool -printcert -rfc -jarfile arm_SystemWebView.apk`  
-Copy the signature part from the output and remove all newlines and the `=` sign at the end.
+Copy the signature part from the output and remove all newlines.
 
 
 ### Example contents of `res/xml/config_webview_packages.xml`:
