@@ -2,6 +2,8 @@ Starting from android 7.0, allowed WebView providers are defined as a whitelist 
 
 The whitelist is defined in `/system/framework/framework-res.apk`, usually in `res/xml/config_webview_packages.xml`.
 
+In the LineageOS source tree, this file can be found at `overlay/common/frameworks/base/core/res/res/xml/config_webview_packages.xml` in the `android_vendor_lineage` project ([example](https://github.com/LineageOS/android_vendor_lineage/blob/lineage-18.1/overlay/common/frameworks/base/core/res/res/xml/config_webview_packages.xml)).
+
 Every whitelisted package name may be pinned to a particular signature, to ensure that only a package from a trusted source may assume the role of the WebView provider. This is important due to technical security implications with providing a WebView to other packages in android.
 
 ### Obtaining the signature string
