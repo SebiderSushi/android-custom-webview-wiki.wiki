@@ -28,6 +28,14 @@ Entities capable of controlling the whitelist:
 The Problem with this elegant solution is that to support it, a custom WebView would have to change the package name for its releases, thereby losing any of the installation benefits to using `com.android.webview`, or the developers would have to find a way to publish their WebView provider application with two package names in parallel.  
 Either way it is likely not worth the trouble because anyone capable of manipulating the WebView provider whitelist is almost always also capable of removing a preinstalled `com.android.webview` package from the system to free up the package name, as it comes down to just deleting one apk file from the system partition. As a result, the only hard advantage of a unique package name is being able to install the custom WebView in parallel to a preinstalled `com.android.webview` package, allowing the user to decide at a later time. This should usually not be needed, since the decision to use the custom WebView is either commited to or may be undone by reverting the modifications to the device made during installation.
 
+## About LineageOS
+LineageOS ships `userdebug` builds for all devices. `userdebug` builds of AOSP do not enforce any pinned signature from the webview whitelist. This is a security issue because `com.google.android.webview` is commonly whitelisted but not preinstalled. A user trying to install the Google WebView could sideload a malicious WebView APK and the system would grant it all the privileges and access a regular WebView gets.
+
+As a result, this has been patched in LineageOS 16.0 as of 2021-01-10 and LineageOS based custom ROMs should have merged this patch as well.
+
+https://gitlab.com/LineageOS/issues/android/-/issues/2192
+https://review.lineageos.org/c/LineageOS/android_frameworks_base/+/300878
+
 ## Additional notes
 I think that prior to Android 7.0, no WebView package must be a system app, i.e that installation as a user app was supported regardless of build type so long as the package name was whitelisted.  
 However, all i have to support this claim is that it applied to the Stock OxygenOS of my OnePlus X which was based on Android 5.1. Any links to relevant portions of the AOSP source code would be nice.
