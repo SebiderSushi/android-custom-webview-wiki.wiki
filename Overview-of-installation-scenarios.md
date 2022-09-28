@@ -33,7 +33,7 @@ LineageOS ships `userdebug` builds for all devices. `userdebug` builds of AOSP d
 
 As a result, this has been patched in LineageOS 16.0 as of 2021-01-10 and LineageOS based custom ROMs should have merged this patch as well.
 
-https://gitlab.com/LineageOS/issues/android/-/issues/2192
+https://gitlab.com/LineageOS/issues/android/-/issues/2192  
 https://review.lineageos.org/c/LineageOS/android_frameworks_base/+/300878
 
 ## Additional notes
